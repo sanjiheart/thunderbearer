@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!--
+	「支持作者」頁：贊助方案與價格、付款方式、退款與聯絡（Portaly 金流認證要求網站標示明確方案與價格）。
+	跟遊戲一起發布（tools/deploy_web.sh 複製到網站根目錄）；遊戲標題選單「支持作者」與載入頁的連結都開這頁。
+	方案與金額要跟 Portaly 支持頁（https://portaly.cc/sanjiheart/support）一致，改了兩邊一起改。
+-->
+<html lang="zh-Hant">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#050a1c">
+		<meta name="description" content="支持《執雷者：七人之約》的開發：單次贊助「請我補點咖啡因」NT$60、「請我吃頓粗飽」NT$100，透過 Portaly 以信用卡或 PayPal 付款。遊戲免費遊玩，贊助不提供遊戲內物品。">
+		<title>支持作者｜執雷者：七人之約</title>
+		<style>
+:root {
+	--bg: #050a1c;
+	--panel: rgba(16, 32, 80, 0.72);
+	--panel-hover: rgba(24, 48, 114, 0.86);
+	--line: rgba(79, 216, 255, 0.42);
+	--line-bright: rgba(255, 216, 77, 0.7);
+	--cyan: #4fd8ff;
+	--gold: #ffd84d;
+	--text: #e6f0ff;
+	--muted: #a9bddf;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background:
+		radial-gradient(ellipse at 75% -10%, rgba(36, 82, 196, 0.55) 0%, rgba(5, 10, 28, 0) 58%),
+		radial-gradient(ellipse at 15% 95%, rgba(79, 216, 255, 0.14) 0%, rgba(5, 10, 28, 0) 50%),
+		var(--bg);
+	background-attachment: fixed;
+	color: var(--text);
+	font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	line-height: 1.75;
+}
+
+main {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 40px 16px 56px;
+}
+
+header .game {
+	margin: 0;
+	font-size: 14px;
+	letter-spacing: 0.12em;
+	color: var(--cyan);
+}
+
+h1 {
+	margin: 6px 0 12px;
+	font-size: clamp(28px, 6vw, 40px);
+	line-height: 1.3;
+}
+
+.tagline {
+	display: inline-block;
+	margin: 0 0 14px;
+	padding: 3px 12px;
+	border: 1px solid rgba(255, 216, 77, 0.4);
+	border-radius: 999px;
+	background: rgba(255, 216, 77, 0.1);
+	color: var(--gold);
+	font-size: 13px;
+	letter-spacing: 0.04em;
+}
+
+h2 {
+	margin: 36px 0 14px;
+	padding-left: 12px;
+	border-left: 4px solid var(--cyan);
+	font-size: 20px;
+}
+
+p {
+	margin: 0 0 12px;
+}
+
+.plans {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+.plan {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 22px 20px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--panel);
+	transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.plan:hover {
+	transform: translateY(-3px);
+	border-color: var(--line-bright);
+	background: var(--panel-hover);
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 18px rgba(79, 216, 255, 0.18);
+}
+
+.plan .badge {
+	display: inline-block;
+	align-self: flex-start;
+	margin-bottom: 10px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: rgba(79, 216, 255, 0.14);
+	color: var(--cyan);
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.plan[data-price="100"] .badge {
+	background: rgba(255, 216, 77, 0.16);
+	color: var(--gold);
+}
+
+.plan .name {
+	font-size: 20px;
+	font-weight: bold;
+}
+
+.plan .price {
+	margin: 6px 0 10px;
+	font-size: 32px;
+	font-weight: bold;
+	color: var(--gold);
+	line-height: 1.2;
+}
+
+.plan .price small {
+	font-size: 14px;
+	color: var(--muted);
+	font-weight: normal;
+}
+
+.plan .desc {
+	margin: 0;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.plan-note {
+	margin-top: 12px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+ul {
+	margin: 0;
+	padding-left: 1.3em;
+}
+
+li {
+	margin-bottom: 6px;
+}
+
+.cta {
+	margin-top: 32px;
+	text-align: center;
+}
+
+.button {
+	display: inline-block;
+	padding: 13px 38px;
+	border: 2px solid var(--cyan);
+	border-radius: 999px;
+	background: linear-gradient(135deg, rgba(24, 60, 145, 0.95), rgba(14, 38, 98, 0.95));
+	color: var(--gold);
+	font-size: 20px;
+	font-weight: bold;
+	text-decoration: none;
+	box-shadow: 0 6px 22px rgba(79, 216, 255, 0.22);
+	transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.button:hover,
+.button:focus {
+	transform: translateY(-2px);
+	border-color: var(--gold);
+	box-shadow: 0 10px 28px rgba(79, 216, 255, 0.35);
+}
+
+.cta-hint {
+	margin-top: 10px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+a {
+	color: var(--cyan);
+}
+
+footer {
+	margin-top: 40px;
+	padding-top: 16px;
+	border-top: 1px solid rgba(230, 240, 255, 0.15);
+	color: var(--muted);
+	font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.plan,
+	.button {
+		transition: none;
+	}
+	.plan:hover,
+	.button:hover,
+	.button:focus {
+		transform: none;
+	}
+}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<p class="game">執雷者：七人之約　THUNDERBEARER — OATH OF SEVEN</p>
+				<h1>支持作者</h1>
+				<p class="tagline">⚡ 開發者能量補給站</p>
+				<p>《執雷者：七人之約》是我靠業餘時間慢慢肝出來的獨立遊戲，打開瀏覽器就能<strong>免費玩到結局</strong>。如果這趟冒險有讓你玩得過癮，或是哪位夥伴剛好戳中你的好球帶，歡迎幫開發者補補血——每一份支持都會轉化成咖啡因、宵夜，以及美術、配樂與下一部作品的開發動力！</p>
+			</header>
+
+			<section id="plans">
+				<h2>贊助方案</h2>
+				<div class="plans">
+					<div class="plan" data-price="60">
+						<span class="badge">☕ 提神補給</span>
+						<div class="name">請我補點咖啡因</div>
+						<div class="price">NT$60 <small>單次</small></div>
+						<p class="desc">幫半夜還在修 Bug、調打擊感的開發者續一格電，讓雷光繼續閃下去。</p>
+					</div>
+					<div class="plan" data-price="100">
+						<span class="badge">🍱 滿血復活</span>
+						<div class="name">請我吃頓粗飽</div>
+						<div class="price">NT$100 <small>單次</small></div>
+						<p class="desc">一頓熱騰騰的粗飽直接補滿 HP，也幫忙分擔美術、配樂與後續創作的開銷！</p>
+					</div>
+				</div>
+				<p class="plan-note">價格皆以新臺幣計價，為單次贊助，不會自動續扣（放心，不會每個月偷襲你的荷包）。</p>
+			</section>
+
+			<section>
+				<h2>贊助說明</h2>
+				<ul>
+					<li>遊戲本體完全免費，從序章到結局通通不用花錢就能玩完。</li>
+					<li>贊助是純粹的自願支持，<strong>不提供任何遊戲內物品、角色、數值加成、特權或抽獎</strong>，贊助與否都不影響遊戲內容。</li>
+					<li>付款完成後，系統會寄送付款確認與感謝信到你填寫的 E-mail。</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2>付款方式</h2>
+				<ul>
+					<li>透過贊助平台 Portaly 付款：信用卡、PayPal（海外）。實際可用的付款方式以 Portaly 付款頁面顯示為準。</li>
+					<li>可開立電子發票（二聯式或三聯式），發票會寄到你填寫的 E-mail。</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2>退款與聯絡</h2>
+				<ul>
+					<li>贊助屬自願性支持，付款完成後原則上不予退款。</li>
+					<li>如果重複付款、金額填錯或遇到其他付款問題，請在付款後 7 天內來信，確認後會協助處理退款。</li>
+					<li>聯絡信箱：<a id="contact" href="mailto:triplecdoor@gmail.com">triplecdoor@gmail.com</a></li>
+				</ul>
+			</section>
+
+			<section id="asset-terms">
+				<h2>素材使用規範</h2>
+				<ul>
+					<li>遊戲中的音樂（OpenTracks）與音效（効果音ラボ）僅供本遊戲使用，禁止從遊戲檔案中取出另作他用；發現違規時會要求停止使用。</li>
+					<li>音樂、音效、字型與引擎的來源與授權，列在遊戲標題畫面的「製作名單」。</li>
+				</ul>
+			</section>
+
+			<div class="cta">
+				<a class="button" id="go-portaly" href="https://portaly.cc/sanjiheart/support" target="_blank" rel="noopener">前往 Portaly 贊助 ⚡</a>
+				<p class="cta-hint">點擊後會開啟 Portaly 贊助頁，可選擇「請我補點咖啡因」或「請我吃頓粗飽」。</p>
+			</div>
+
+			<footer>
+				<p><a href="./">← 回到遊戲</a>　·　作者：sanjiheart　·　贊助頁：<a href="https://portaly.cc/sanjiheart" target="_blank" rel="noopener">portaly.cc/sanjiheart</a></p>
+			</footer>
+		</main>
+	</body>
+</html>

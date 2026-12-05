@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- 網頁版（PWA）離線又還沒下載完遊戲時顯示的頁面（匯出設定 progressive_web_app/offline_page） -->
+<html lang="zh-Hant">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#050a1c">
+		<title>執雷者：七人之約（離線）</title>
+		<style>
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1em;
+	padding: 0 16px;
+	box-sizing: border-box;
+	background: #050a1c;
+	color: #e6f0ff;
+	font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	text-align: center;
+}
+
+h1 {
+	margin: 0;
+	font-size: 1.6em;
+	color: #d9f2ff;
+}
+
+button {
+	padding: 0.5em 1.6em;
+	border: 1px solid #4fd8ff;
+	border-radius: 6px;
+	background: #14327a;
+	color: #e6f0ff;
+	font: inherit;
+	cursor: pointer;
+}
+		</style>
+	</head>
+	<body>
+		<h1>執雷者：七人之約</h1>
+		<p>目前沒有網路連線，遊戲資料還沒下載完。<br>連上網路後再重新整理一次。</p>
+		<button type="button" onclick="window.location.reload()">重新整理</button>
+	</body>
+</html>

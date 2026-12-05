@@ -1,0 +1,3 @@
+# GitHub 的「Sponsor」按鈕：連到 Portaly 支持頁（方案與金額見 web/support.html）
+# tools/deploy_web.sh 會把這個檔案一起推到公開的發布 repo（sanjiheart/thunderbearer）
+custom: ["https://portaly.cc/sanjiheart/support"]
